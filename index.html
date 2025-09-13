@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just a Filler</title>
+    <!-- Use the Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a custom class for the glowing border effect */
+        .glow-border {
+            /* Initially set a subtle box-shadow */
+            box-shadow: 0 0 10px rgba(112, 74, 186, 0.4);
+            /* Apply the glow animation */
+            animation: pulse-glow 2s infinite ease-in-out;
+            /* Add a soft transition for hover effect */
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Keyframes for the pulsing glow animation */
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 10px rgba(112, 74, 186, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(112, 74, 186, 0.8), 0 0 30px rgba(112, 74, 186, 0.6);
+            }
+            100% {
+                box-shadow: 0 0 10px rgba(112, 74, 186, 0.4);
+            }
+        }
+        
+        /* Apply the Inter font family to the body */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-200">
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div class="bg-gray-900 text-center p-8 sm:p-12 rounded-2xl shadow-lg glow-border max-w-lg mx-auto">
+            <h1 class="text-4xl sm:text-5xl font-bold text-[#704aba] mb-4">Just a Filler</h1>
+            <p class="text-xl sm:text-2xl font-light leading-relaxed mb-8">
+                This is just a filler. You can use it with no permission and no credits!
+            </p>
+
+            <!-- Iframe code box -->
+            <div class="bg-gray-800 p-4 rounded-lg shadow-inner">
+                <p class="text-sm text-gray-400 mb-2">Copy this code to embed this page:</p>
+                <textarea id="iframeCode" class="w-full h-24 bg-gray-900 text-gray-300 p-2 rounded-md font-mono text-sm resize-none overflow-auto" readonly>&lt;iframe src="https://synzoai.github.io/FillerPAGE/" style="border:0;width:100%;height:100%;"&gt;&lt;/iframe&gt;</textarea>
+                <button onclick="copyCode()" class="mt-4 px-6 py-2 bg-[#704aba] hover:bg-[#5a3b98] transition-colors text-white font-semibold rounded-full shadow-lg">
+                    Copy Me
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyCode() {
+            const iframeCode = document.getElementById('iframeCode');
+            
+            // Select the text in the textarea
+            iframeCode.select();
+            iframeCode.setSelectionRange(0, 99999); // For mobile devices
+            
+            try {
+                // Execute the copy command
+                document.execCommand('copy');
+                // Optional: Provide visual feedback to the user
+                const button = document.querySelector('button');
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text:', err);
+            }
+        }
+    </script>
+</body>
+</html>
